@@ -171,6 +171,8 @@ $("nextMonth").addEventListener("click", () => {
 renderCalendar();
 
 /* ---------- Estimate calculator ---------- */
+// Only runs if the estimate section exists on this page (it was moved to the booking page).
+if ($("estimateForm")) {
 $("rateNote").textContent =
   `${fmt(CONFIG.dailyRate)} per day for up to ${CONFIG.includedGuests} guests, ` +
   `plus ${fmt(CONFIG.extraGuestFee)} per extra guest per day.`;
@@ -194,6 +196,7 @@ function updateEstimate() {
 $("days").addEventListener("input", updateEstimate);
 $("guests").addEventListener("input", updateEstimate);
 updateEstimate();
+}
 
 /* ---------- FAQ: only one open at a time ---------- */
 const faqItems = document.querySelectorAll("#faqList details");
